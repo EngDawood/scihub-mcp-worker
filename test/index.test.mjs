@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import worker, { extractPdfUrl, scihubResolve } from "../src/index.js";
+import worker, { extractPdfUrl, scihubResolve } from "../src/index.ts";
 
 test("extracts pdf from embed#pdf", () => {
   const html = `<div id="article"><embed id="pdf" src="//cdn.example.org/paper.pdf#view=FitH"></div>`;
