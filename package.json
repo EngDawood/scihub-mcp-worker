@@ -10,7 +10,7 @@
   "type": "module",
   "version": "0.1.0",
   "devDependencies": {
-    "typescript": "^7",
+    "typescript": "^5",
     "wrangler": "^4"
   }
 }
