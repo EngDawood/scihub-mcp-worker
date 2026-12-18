@@ -1,35 +1,74 @@
 # scihub-mcp-worker
 
-MCP server for Sci-Hub, hosted on Cloudflare Workers. No dependencies,
-single TypeScript file (`src/index.ts`), MCP over Streamable HTTP at `POST /mcp`.
+[![CI](https://github.com/EngDawood/scihub-mcp-worker/actions/workflows/ci.yml/badge.svg)](https://github.com/EngDawood/scihub-mcp-worker/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+MCP server for Sci-Hub, hosted on Cloudflare Workers. One TypeScript file
+(`src/index.ts`), no runtime dependencies, MCP over Streamable HTTP at
+`POST /mcp`, plus a public web UI at `/` to try it in the browser.
+
+**Live demo:** https://scihub-mcp-worker.engdawood.workers.dev/
 
 ## Tools
 
-- `scihub_resolve` — DOI / article URL / title → direct PDF link.
-  Tries mirrors in order: sci-hub.st → sci-hub.ru → sci-hub.se → sci-net.xyz.
-  Sci-Hub captcha pages often still embed the PDF URL; those resolve fine.
-  A bare captcha (no embedded PDF) falls through to the next mirror, and if
-  every mirror fails the tool returns manual links to open and verify by hand.
-  It does not solve captchas.
-- `scihub_search` — CrossRef keyword search → DOIs to feed `scihub_resolve`.
-- `scihub_mirrors` — probe each mirror's reachability from the Worker.
+| Tool | Input | Output |
+| --- | --- | --- |
+| `scihub_resolve` | `identifier`: DOI, article URL, or title | Direct PDF link, title, mirror used, per-mirror attempts |
+| `scihub_search` | `query`, optional `limit` (1–20) | CrossRef results with DOIs to feed `scihub_resolve` |
+| `scihub_mirrors` | — | Reachability probe of every configured mirror |
 
-## Deploy
+Mirror rotation, in order: `sci-hub.st` → `sci-hub.ru` → `sci-hub.se` →
+`sci-net.xyz`. Sci-Hub captcha pages often still embed the PDF URL; those
+resolve fine. A bare captcha (no embedded PDF) falls through to the next
+mirror, and if every mirror fails the tool returns manual links to open and
+verify by hand. It does not solve captchas — from some networks (including
+Cloudflare egress at times) mirrors answer with a verification page and only
+the manual links work.
 
-```sh
-npx wrangler deploy
-# optional auth:
-npx wrangler secret put MCP_TOKEN
+## Use it from an MCP client
+
+```json
+{
+  "mcpServers": {
+    "scihub": {
+      "url": "https://scihub-mcp-worker.engdawood.workers.dev/mcp"
+    }
+  }
+}
 ```
 
-Mirror order can be overridden with the `SCIHUB_MIRRORS` var
-(comma-separated) in `wrangler.toml` or the dashboard — edit there when a
-mirror dies, no code change needed.
-
-## Test
+Or with curl:
 
 ```sh
-npm test   # node --test, mocked fetch, no network
+curl -X POST https://scihub-mcp-worker.engdawood.workers.dev/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"scihub_resolve","arguments":{"identifier":"10.1038/nature12373"}}}'
+```
+
+## Deploy your own
+
+```sh
+npm install
+npx wrangler deploy
+```
+
+Configuration (all optional):
+
+| Variable | Where | Purpose |
+| --- | --- | --- |
+| `SCIHUB_MIRRORS` | var in `wrangler.toml` / dashboard | Comma-separated mirror list, in priority order. Edit here when a mirror dies — no code change needed. |
+| `MCP_TOKEN` | `wrangler secret put MCP_TOKEN` | When set, `/mcp` requires `Authorization: Bearer <token>`. Note the web UI calls `/mcp` without a token, so setting this disables the UI. |
+
+Endpoints: `/` web UI · `/health` JSON status + mirrors · `/mcp` MCP JSON-RPC
+(`initialize`, `ping`, `tools/list`, `tools/call`).
+
+## Develop
+
+```sh
+npm install
+npm run typecheck   # tsc --noEmit, strict
+npm test            # node --test, mocked fetch, no network
+npm run dev         # wrangler dev
 ```
 
 ## Acknowledgements
@@ -39,3 +78,7 @@ Mirror-rotation and PDF-extraction approach adapted from
 Tool shape inspired by
 [JackKuo666/Sci-Hub-MCP-Server](https://github.com/JackKuo666/Sci-Hub-MCP-Server)
 and [w8s/scihub-mcp](https://github.com/w8s/scihub-mcp) (MIT).
+
+## License
+
+[MIT](LICENSE)
