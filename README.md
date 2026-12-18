@@ -3,9 +3,20 @@
 [![CI](https://github.com/EngDawood/scihub-mcp-worker/actions/workflows/ci.yml/badge.svg)](https://github.com/EngDawood/scihub-mcp-worker/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-MCP server for Sci-Hub, hosted on Cloudflare Workers. One TypeScript file
-(`src/index.ts`), no runtime dependencies, MCP over Streamable HTTP at
-`POST /mcp`, plus a public web UI at `/` to try it in the browser.
+MCP server for Sci-Hub, hosted on Cloudflare Workers. TypeScript, no runtime
+dependencies, MCP over Streamable HTTP at `POST /mcp`, plus a public web UI
+at `/` to try it in the browser.
+
+```
+src/
+  index.ts       Worker entry: routing (/, /health, /mcp)
+  env.ts         Environment bindings
+  mcp/
+    tools.ts     Sci-Hub resolve, CrossRef search, mirror probing
+    server.ts    MCP JSON-RPC layer and tool definitions
+  app/
+    page.ts      Public web UI
+```
 
 **Live demo:** https://scihub-mcp-worker.engdawood.workers.dev/
 
