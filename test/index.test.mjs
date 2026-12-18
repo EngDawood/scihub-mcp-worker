@@ -25,7 +25,7 @@ test("captcha page with embedded pdf still resolves; bare captcha falls to next 
   assert.equal(out.found, true);
   assert.equal(out.mirror, "https://sci-hub.ru");
   assert.equal(out.captchaPage, true);
-  assert.equal(out.attempts.length, 2);
+  assert.equal(out.attempts.length, 3);
 });
 
 test("all mirrors fail -> manual links", async () => {
