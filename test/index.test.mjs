@@ -32,7 +32,7 @@ test("all mirrors fail -> manual links", async () => {
   const fakeFetch = async () => { throw new Error("down"); };
   const out = await scihubResolve("10.1/x", {}, fakeFetch);
   assert.equal(out.found, false);
-  assert.equal(out.manualLinks.length, 4);
+  assert.equal(out.manualLinks.length, 8);
 });
 
 test("mcp initialize + tools/list", async () => {
