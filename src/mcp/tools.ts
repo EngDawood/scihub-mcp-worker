@@ -19,8 +19,12 @@ interface Attempt {
 }
 
 const DEFAULT_MIRRORS = [
+  "https://sci-hub.ee",
   "https://sci-hub.st",
   "https://sci-hub.ru",
+  "https://sci-hub.ren",
+  "https://sci-hub.mksa.top",
+  "https://sci-hub.hkvisa.net",
   "https://sci-hub.se",
   "https://sci-net.xyz",
 ];
