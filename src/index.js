@@ -57,7 +57,8 @@ function extractTitle(html) {
 }
 
 async function resolveOnMirror(mirror, identifier, fetchImpl) {
-  const url = `${mirror}/${encodeURIComponent(identifier)}`;
+  const path = /^10\.\d{4,9}\//.test(identifier) ? identifier : encodeURIComponent(identifier);
+  const url = `${mirror}/${path}`;
   const res = await fetchImpl(url, {
     headers: {
       "user-agent": UA,
@@ -109,7 +110,7 @@ export async function scihubResolve(identifier, env, fetchImpl = fetch) {
     identifier: id,
     reason:
       "No mirror returned a PDF link (captcha without embedded PDF, mirror down, or paper not in Sci-Hub). Open a mirror link manually to pass verification.",
-    manualLinks: list.map((m) => `${m}/${encodeURIComponent(id)}`),
+    manualLinks: list.map((m) => `${m}/${/^10\.\d{4,9}\//.test(id) ? id : encodeURIComponent(id)}`),
     attempts,
   };
 }
