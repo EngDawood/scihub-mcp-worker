@@ -28,8 +28,11 @@ src/
 | `scihub_search` | `query`, optional `limit` (1–20) | CrossRef results with DOIs to feed `scihub_resolve` |
 | `scihub_mirrors` | — | Reachability probe of every configured mirror |
 
-Mirror rotation, in order: `sci-hub.st` → `sci-hub.ru` → `sci-hub.se` →
-`sci-net.xyz`. Sci-Hub captcha pages often still embed the PDF URL; those
+Mirror rotation, in order: `sci-hub.ee` → `sci-hub.st` → `sci-hub.ru` →
+`sci-hub.ren` → `sci-hub.mksa.top` → `sci-hub.hkvisa.net` → `sci-hub.se` →
+`sci-net.xyz` (login community, manual fallback). Verified 2026-12-18 from
+Cloudflare egress: `sci-hub.ee` resolved a DOI to a PDF while `st`/`ru`
+answered captcha and `se` returned 530. Sci-Hub captcha pages often still embed the PDF URL; those
 resolve fine. A bare captcha (no embedded PDF) falls through to the next
 mirror, and if every mirror fails the tool returns manual links to open and
 verify by hand. It does not solve captchas — from some networks (including
