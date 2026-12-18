@@ -1,7 +1,7 @@
 # scihub-mcp-worker
 
 MCP server for Sci-Hub, hosted on Cloudflare Workers. No dependencies,
-single file (`src/index.js`), MCP over Streamable HTTP at `POST /mcp`.
+single TypeScript file (`src/index.ts`), MCP over Streamable HTTP at `POST /mcp`.
 
 ## Tools
 
