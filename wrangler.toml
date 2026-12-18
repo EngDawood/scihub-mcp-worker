@@ -1,0 +1,10 @@
+name = "scihub-mcp-worker"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+# Optional: override mirror order, comma-separated.
+# [vars]
+# SCIHUB_MIRRORS = "https://sci-hub.st,https://sci-hub.ru,https://sci-hub.se,https://sci-net.xyz"
+
+# Optional auth: wrangler secret put MCP_TOKEN
